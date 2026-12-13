@@ -14,9 +14,6 @@ ERROR = "ERROR"
 WARN = "WARN"
 INFO = "INFO"
 
-_NAME_LIKE_FQDN_RE = re.compile(r"^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+\.?([:\w].*)?$")
-
-
 class Finding:
     def __init__(self, severity, line, message):
         self.severity = severity
@@ -61,7 +58,7 @@ def audit_hosts(text):
             findings.append(Finding(WARN, lineno, "entry with no hostname"))
             continue
         for name in names:
-            key = (ip, name)
+            key = (ip, name.lower())
             if key in seen_exact:
                 findings.append(
                     Finding(WARN, lineno,
