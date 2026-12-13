@@ -116,5 +116,15 @@ class TestCli(unittest.TestCase):
         self.assertEqual(rc, 0)
 
 
+
+
+class TestHostsCaseInsensitivity(unittest.TestCase):
+    def test_duplicate_differing_only_in_case_is_flagged(self):
+        text = "10.0.0.5 Host\n10.0.0.5 host\n"
+        findings = m.audit_hosts(text)
+        dup = [f for f in findings if "duplicate entry" in f.message]
+        self.assertEqual(len(dup), 1)
+        self.assertEqual(dup[0].line, 2)
+
 if __name__ == "__main__":
     unittest.main()
